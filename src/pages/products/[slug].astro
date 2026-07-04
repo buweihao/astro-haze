@@ -1,0 +1,116 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '@layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const products = await getCollection('products');
+  return products.map((product) => ({
+    params: { slug: product.id },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+const { Content } = await render(product);
+---
+
+<Layout title={`${product.data.title} | buweihao`} description={product.data.summary}>
+  <section class="section">
+    <div class="shell detail">
+      <img src={product.data.image} alt={product.data.title} />
+      <div class="glass panel">
+        <p class="eyebrow">{product.data.category}</p>
+        <h1>{product.data.title}</h1>
+        <p class="summary">{product.data.summary}</p>
+        <dl>
+          <div><dt>起订量</dt><dd>{product.data.moq}</dd></div>
+          <div><dt>交付周期</dt><dd>{product.data.leadTime}</dd></div>
+          <div><dt>包装</dt><dd>{product.data.packaging}</dd></div>
+        </dl>
+        <a class="button" href="/contact/">咨询合作</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="shell info-grid">
+      <div class="glass box"><Content /></div>
+      <div class="glass box">
+        <h2>规格亮点</h2>
+        <ul>{product.data.specs.map((item) => <li>{item}</li>)}</ul>
+      </div>
+      <div class="glass box">
+        <h2>适用场景</h2>
+        <ul>{product.data.useCases.map((item) => <li>{item}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .detail {
+    display: grid;
+    gap: 28px;
+    align-items: center;
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .panel,
+  .box {
+    padding: clamp(22px, 4vw, 38px);
+  }
+
+  h1 {
+    margin: 12px 0 0;
+    font-size: clamp(2.7rem, 7vw, 5rem);
+    line-height: 1.02;
+  }
+
+  .summary,
+  li,
+  .box :global(p) {
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  dl {
+    display: grid;
+    gap: 12px;
+    margin: 24px 0;
+  }
+
+  dt {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 900;
+  }
+
+  dd {
+    margin: 4px 0 0;
+    font-weight: 850;
+  }
+
+  .info-grid {
+    display: grid;
+    gap: 18px;
+  }
+
+  h2 {
+    margin: 0;
+  }
+
+  @media (min-width: 840px) {
+    .detail {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .info-grid {
+      grid-template-columns: 1.2fr 1fr 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,72 @@
+---
+import Layout from '@layouts/Layout.astro';
+---
+
+<Layout title="联系 | buweihao" description="联系 buweihao 获取护肤产品合作咨询。">
+  <section class="section">
+    <div class="shell contact">
+      <div class="glass copy">
+        <p class="eyebrow">Contact</p>
+        <h1>联系合作</h1>
+        <p>请发送目标品类、预计数量、销售渠道和包装需求，我们会围绕清洁、补水、防晒、抗衰方向整理建议。</p>
+      </div>
+      <div class="glass panel">
+        <span>邮箱</span>
+        <a href="mailto:buweihao@qq.com">buweihao@qq.com</a>
+        <span>社交链接</span>
+        <a href="https://baidu.com" target="_blank" rel="noreferrer">baidu.com</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .contact {
+    display: grid;
+    gap: 20px;
+  }
+
+  .copy,
+  .panel {
+    padding: clamp(24px, 4vw, 44px);
+  }
+
+  h1 {
+    margin: 12px 0 18px;
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 1;
+  }
+
+  p {
+    max-width: 640px;
+    color: var(--muted);
+    font-size: 1.14rem;
+    line-height: 1.8;
+  }
+
+  .panel {
+    align-self: start;
+    display: grid;
+    gap: 10px;
+  }
+
+  span {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 900;
+  }
+
+  a {
+    margin-bottom: 14px;
+    color: var(--teal);
+    font-size: clamp(1.25rem, 3vw, 1.9rem);
+    font-weight: 950;
+    text-decoration: none;
+  }
+
+  @media (min-width: 820px) {
+    .contact {
+      grid-template-columns: 1fr 0.8fr;
+    }
+  }
+</style>

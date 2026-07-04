@@ -1,0 +1,54 @@
+<footer class="section">
+  <div class="shell glass foot">
+    <div>
+      <strong>buweihao</strong>
+      <p>清洁、补水、防晒、抗衰护肤产品展示与合作询盘。</p>
+    </div>
+    <div class="links">
+      <a href="mailto:buweihao@qq.com">buweihao@qq.com</a>
+      <a href="https://baidu.com" target="_blank" rel="noreferrer">baidu.com</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding-top: 24px;
+  }
+
+  .foot {
+    display: grid;
+    gap: 24px;
+    padding: 28px;
+  }
+
+  strong {
+    font-size: 1.1rem;
+  }
+
+  p {
+    max-width: 580px;
+    margin: 8px 0 0;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-weight: 850;
+  }
+
+  .links a {
+    color: var(--teal);
+    text-decoration: none;
+  }
+
+  @media (min-width: 760px) {
+    .foot {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+  }
+</style>

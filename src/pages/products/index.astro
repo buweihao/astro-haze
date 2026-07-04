@@ -1,0 +1,107 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '@layouts/Layout.astro';
+
+const products = await getCollection('products');
+---
+
+<Layout title="产品 | buweihao" description="浏览 buweihao 清洁、补水、防晒、抗衰护肤产品。">
+  <section class="section">
+    <div class="shell">
+      <div class="intro glass">
+        <p class="eyebrow">Products</p>
+        <h1>产品</h1>
+        <p>以渠道选品视角整理产品信息：类别、卖点、起订量、交付周期和包装方向。</p>
+      </div>
+      <div class="list">
+        {products.map((product) => (
+          <article class="glass">
+            <img src={product.data.image} alt={product.data.title} />
+            <div>
+              <span>{product.data.category}</span>
+              <h2>{product.data.title}</h2>
+              <p>{product.data.summary}</p>
+              <dl>
+                <div><dt>MOQ</dt><dd>{product.data.moq}</dd></div>
+                <div><dt>Lead time</dt><dd>{product.data.leadTime}</dd></div>
+              </dl>
+              <a class="button secondary" href={`/products/${product.id}/`}>查看详情</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .intro {
+    padding: clamp(24px, 4vw, 42px);
+  }
+
+  h1 {
+    margin: 12px 0 0;
+    font-size: clamp(3rem, 8vw, 6rem);
+  }
+
+  .intro p:not(.eyebrow),
+  article p {
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  .list {
+    display: grid;
+    gap: 18px;
+    margin-top: 22px;
+  }
+
+  article {
+    display: grid;
+    gap: 20px;
+    padding: 16px;
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+
+  span {
+    color: var(--teal);
+    font-weight: 900;
+  }
+
+  h2 {
+    margin: 8px 0 0;
+  }
+
+  dl {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0;
+  }
+
+  dt {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 900;
+  }
+
+  dd {
+    margin: 4px 0 0;
+    font-weight: 850;
+  }
+
+  @media (min-width: 820px) {
+    .list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    article {
+      grid-template-columns: 190px 1fr;
+    }
+  }
+</style>
